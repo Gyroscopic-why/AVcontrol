@@ -149,12 +149,12 @@ namespace AVcontrol
             return sizes;
         }
 
-        static private List<T[]> SliceArray<T>(T[] initial, List<int> sizes)
+        static private List<T[]> SliceArray<T>(T[] initial, List<Int32> sizes)
         {
             List<T[]> result = new(sizes.Count);
             Int32 offset = 0;
 
-            foreach (int size in sizes)
+            foreach (Int32 size in sizes)
             {
                 var chunk = new T[size];
                 Array.Copy(initial, offset, chunk, 0, size);
@@ -163,7 +163,7 @@ namespace AVcontrol
             }
             return result;
         }
-        static private List<List<T>> SliceList<T>(List<T> initial, List<int> sizes)
+        static private List<List<T>> SliceList<T>(List<T> initial, List<Int32> sizes)
         {
             List<List<T>> result = new(sizes.Count);
             Int32 offset = 0;

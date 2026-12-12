@@ -9,47 +9,47 @@ using System.Runtime.InteropServices;
 namespace AVcontrol.XT
 {
     [StructLayout(LayoutKind.Sequential)]
-    public readonly struct UInt256(ulong l0, ulong l1, ulong l2, ulong l3)
+    public readonly struct UInt256(UInt64 l0, UInt64 l1, UInt64 l2, UInt64 l3)
         : IComparable<UInt256>,
           IComparable,
           IEquatable<UInt256>,
           IFormattable
     {
-        private readonly ulong _0 = l0, _1 = l1, _2 = l2, _3 = l3;
+        private readonly UInt64 _0 = l0, _1 = l1, _2 = l2, _3 = l3;
 
         static public readonly UInt256 Zero = default;
         static public readonly UInt256 One  = new(1, 0, 0, 0);
         static public readonly UInt256 MinValue = Zero;
-        static public readonly UInt256 MaxValue = new(ulong.MaxValue, ulong.MaxValue, ulong.MaxValue, ulong.MaxValue);
+        static public readonly UInt256 MaxValue = new(UInt64.MaxValue, UInt64.MaxValue, UInt64.MaxValue, UInt64.MaxValue);
 
-        public UInt256(ulong low64) : this(low64, 0, 0, 0) { }
+        public UInt256(UInt64 low64) : this(low64, 0, 0, 0) { }
 
         // ------------------------------------------------------------------- Implicit widening
         static public implicit operator UInt256(byte   v) => new(v);
         static public implicit operator UInt256(ushort v) => new(v);
         static public implicit operator UInt256(uint   v) => new(v);
-        static public implicit operator UInt256(ulong  v) => new(v);
+        static public implicit operator UInt256(UInt64  v) => new(v);
 
         // ------------------------------------------------------------------- Explicit signed → unsigned
         static public explicit operator UInt256(sbyte v)
         {
             if (v < 0) throw new OverflowException();
-            return new((ulong)v);
+            return new((UInt64)v);
         }
         static public explicit operator UInt256(short v)
         {
             if (v < 0) throw new OverflowException();
-            return new((ulong)v);
+            return new((UInt64)v);
         }
-        static public explicit operator UInt256(int v)
+        static public explicit operator UInt256(Int32 v)
         {
             if (v < 0) throw new OverflowException();
-            return new((ulong)v);
+            return new((UInt64)v);
         }
-        static public explicit operator UInt256(long v)
+        static public explicit operator UInt256(Int64 v)
         {
             if (v < 0) throw new OverflowException();
-            return new((ulong)v);
+            return new((UInt64)v);
         }
 
         // ------------------------------------------------------------------- Explicit narrowing
@@ -74,7 +74,7 @@ namespace AVcontrol.XT
             return (uint)v._0;
         }
 
-        static public explicit operator ulong(UInt256 v)
+        static public explicit operator UInt64(UInt256 v)
         {
             if (v._1 != 0 || v._2 != 0 || v._3 != 0)
                 throw new OverflowException();
@@ -85,30 +85,30 @@ namespace AVcontrol.XT
 
         static public explicit operator sbyte(UInt256 v)
         {
-            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > (ulong)sbyte.MaxValue)
+            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > (UInt64)sbyte.MaxValue)
                 throw new OverflowException();
             return (sbyte)v._0;
         }
 
         static public explicit operator short(UInt256 v)
         {
-            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > (ulong)short.MaxValue)
+            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > (UInt64)short.MaxValue)
                 throw new OverflowException();
             return (short)v._0;
         }
 
-        static public explicit operator int(UInt256 v)
+        static public explicit operator Int32(UInt256 v)
         {
-            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > int.MaxValue)
+            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > Int32.MaxValue)
                 throw new OverflowException();
-            return (int)v._0;
+            return (Int32)v._0;
         }
 
-        static public explicit operator long(UInt256 v)
+        static public explicit operator Int64(UInt256 v)
         {
-            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > long.MaxValue)
+            if (v._1 != 0 || v._2 != 0 || v._3 != 0 || v._0 > Int64.MaxValue)
                 throw new OverflowException();
-            return (long)v._0;
+            return (Int64)v._0;
         }
 
 
@@ -123,7 +123,7 @@ namespace AVcontrol.XT
         public uint TruncateToUInt32() => (uint)_0;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public ulong TruncateToUInt64() => _0;
+        public UInt64 TruncateToUInt64() => _0;
 
         // Signed – treat the low bits as the target signed type
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -133,10 +133,10 @@ namespace AVcontrol.XT
         public short TruncateToInt16() => unchecked((short)_0);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public int TruncateToInt32() => unchecked((int)_0);
+        public Int32 TruncateToInt32() => unchecked((Int32)_0);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public long TruncateToInt64() => unchecked((long)_0);
+        public Int64 TruncateToInt64() => unchecked((Int64)_0);
 
         // ------------------------------------------------------------------- BigInteger interop
         static public explicit operator BigInteger(UInt256 v)
@@ -161,10 +161,10 @@ namespace AVcontrol.XT
 
             return new UInt256
             (
-                Unsafe.ReadUnaligned<ulong>(ref span[0]),
-                Unsafe.ReadUnaligned<ulong>(ref span[8]),
-                Unsafe.ReadUnaligned<ulong>(ref span[16]),
-                Unsafe.ReadUnaligned<ulong>(ref span[24])
+                Unsafe.ReadUnaligned<UInt64>(ref span[0]),
+                Unsafe.ReadUnaligned<UInt64>(ref span[8]),
+                Unsafe.ReadUnaligned<UInt64>(ref span[16]),
+                Unsafe.ReadUnaligned<UInt64>(ref span[24])
             );
         }
 
@@ -244,16 +244,16 @@ namespace AVcontrol.XT
             new(~a._0, ~a._1, ~a._2, ~a._3);
 
         // ------------------------------------------------------------------- Shift operators
-        static public UInt256 operator <<(UInt256 value, int shift)
+        static public UInt256 operator <<(UInt256 value, Int32 shift)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(shift);
             if (shift == 0) return value;
             if (shift >= 256) return Zero;
 
-            int t = shift >> 6;
-            int s = shift & 63;
+            Int32 t = shift >> 6;
+            Int32 s = shift & 63;
 
-            ulong n0 = 0, n1 = 0, n2 = 0, n3 = 0;
+            UInt64 n0 = 0, n1 = 0, n2 = 0, n3 = 0;
 
             if (s == 0)
             {
@@ -293,16 +293,16 @@ namespace AVcontrol.XT
             return new UInt256(n0, n1, n2, n3);
         }
 
-        static public UInt256 operator >>(UInt256 value, int shift)
+        static public UInt256 operator >>(UInt256 value, Int32 shift)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(shift);
             if (shift == 0) return value;
             if (shift >= 256) return Zero;
 
-            int t = shift >> 6;
-            int s = shift & 63;
+            Int32 t = shift >> 6;
+            Int32 s = shift & 63;
 
-            ulong n0 = 0, n1 = 0, n2 = 0, n3 = 0;
+            UInt64 n0 = 0, n1 = 0, n2 = 0, n3 = 0;
 
             if (s == 0)
             {
@@ -358,16 +358,16 @@ namespace AVcontrol.XT
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static UInt256 Add(UInt256 a, UInt256 b, out bool overflow)
         {
-            ulong lo = a._0 + b._0;
-            ulong carry = (lo < a._0) ? 1UL : 0;
+            UInt64 lo = a._0 + b._0;
+            UInt64 carry = (lo < a._0) ? 1UL : 0;
 
-            ulong mid1 = a._1 + b._1 + carry;
+            UInt64 mid1 = a._1 + b._1 + carry;
             carry = (mid1 < a._1 || (carry == 1 && mid1 == a._1)) ? 1UL : 0;
 
-            ulong mid2 = a._2 + b._2 + carry;
+            UInt64 mid2 = a._2 + b._2 + carry;
             carry = (mid2 < a._2 || (carry == 1 && mid2 == a._2)) ? 1UL : 0;
 
-            ulong hi = a._3 + b._3 + carry;
+            UInt64 hi = a._3 + b._3 + carry;
             overflow = (hi < a._3 || (carry == 1 && hi == a._3));
 
             return new UInt256(lo, mid1, mid2, hi);
@@ -376,16 +376,16 @@ namespace AVcontrol.XT
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static UInt256 Sub(UInt256 a, UInt256 b, out bool overflow)
         {
-            ulong lo = a._0 - b._0;
-            ulong borrow = (lo > a._0) ? 1UL : 0;
+            UInt64 lo = a._0 - b._0;
+            UInt64 borrow = (lo > a._0) ? 1UL : 0;
 
-            ulong mid1 = a._1 - b._1 - borrow;
+            UInt64 mid1 = a._1 - b._1 - borrow;
             borrow = (mid1 > a._1 || (borrow == 1 && mid1 == a._1)) ? 1UL : 0;
 
-            ulong mid2 = a._2 - b._2 - borrow;
+            UInt64 mid2 = a._2 - b._2 - borrow;
             borrow = (mid2 > a._2 || (borrow == 1 && mid2 == a._2)) ? 1UL : 0;
 
-            ulong hi = a._3 - b._3 - borrow;
+            UInt64 hi = a._3 - b._3 - borrow;
             overflow = (hi > a._3 || (borrow == 1 && hi == a._3));
 
             return new UInt256(lo, mid1, mid2, hi);
@@ -394,27 +394,27 @@ namespace AVcontrol.XT
         // Schoolbook multiplication: 256×256 → 512 bits, low 256 bits returned, overflow if any higher limb non‑zero
         private static UInt256 Mul(UInt256 a, UInt256 b, out bool overflow)
         {
-            Span<ulong> limbs = stackalloc ulong[8];
+            Span<UInt64> limbs = stackalloc UInt64[8];
             limbs.Clear();
 
-            for (int i = 0; i < 4; i++)
+            for (Int32 i = 0; i < 4; i++)
             {
-                ulong ai = GetLimb(a, i);
+                UInt64 ai = GetLimb(a, i);
                 if (ai == 0) continue;
 
-                ulong carry = 0;
-                for (int j = 0; j < 4; j++)
+                UInt64 carry = 0;
+                for (Int32 j = 0; j < 4; j++)
                 {
-                    ulong bj = GetLimb(b, j);
-                    ulong high = Math.BigMul(ai, bj, out ulong low);
+                    UInt64 bj = GetLimb(b, j);
+                    UInt64 high = Math.BigMul(ai, bj, out UInt64 low);
 
-                    ulong currentLimb = limbs[i + j];
+                    UInt64 currentLimb = limbs[i + j];
 
-                    ulong sumLow = currentLimb + low;
-                    ulong carryLow = (sumLow < currentLimb) ? 1UL : 0UL;
+                    UInt64 sumLow = currentLimb + low;
+                    UInt64 carryLow = (sumLow < currentLimb) ? 1UL : 0UL;
 
-                    ulong finalSum = sumLow + carry;
-                    ulong carryFinal = (finalSum < sumLow) ? 1UL : 0UL;
+                    UInt64 finalSum = sumLow + carry;
+                    UInt64 carryFinal = (finalSum < sumLow) ? 1UL : 0UL;
 
                     limbs[i + j] = finalSum;
 
@@ -431,7 +431,7 @@ namespace AVcontrol.XT
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static ulong GetLimb(UInt256 v, int index) => index switch
+        private static UInt64 GetLimb(UInt256 v, Int32 index) => index switch
         {
             0 => v._0,
             1 => v._1,
@@ -441,7 +441,7 @@ namespace AVcontrol.XT
         };
 
         // ------------------------------------------------------------------- Comparison
-        private static int Compare(UInt256 a, UInt256 b)
+        private static Int32 Compare(UInt256 a, UInt256 b)
         {
             if (a._3 != b._3) return a._3.CompareTo(b._3);
             if (a._2 != b._2) return a._2.CompareTo(b._2);
@@ -479,19 +479,19 @@ namespace AVcontrol.XT
             WriteHex(chars, _1, 32, uppercase);
             WriteHex(chars, _0, 48, uppercase);
 
-            int start = 0;
+            Int32 start = 0;
             while (start < 63 && chars[start] == '0') start++;
             return chars[start..].ToString();
         }
 
-        private static void WriteHex(Span<char> dest, ulong val, int offset, bool uppercase)
+        private static void WriteHex(Span<char> dest, UInt64 val, Int32 offset, bool uppercase)
         {
             const string hexUpper = "0123456789ABCDEF";
             const string hexLower = "0123456789abcdef";
             string table = uppercase ? hexUpper : hexLower;
-            for (int i = 15; i >= 0; i--)
+            for (Int32 i = 15; i >= 0; i--)
             {
-                dest[offset + i] = table[(int)(val & 0xF)];
+                dest[offset + i] = table[(Int32)(val & 0xF)];
                 val >>= 4;
             }
         }
@@ -521,11 +521,11 @@ namespace AVcontrol.XT
 
             bool isHex = (style & NumberStyles.AllowHexSpecifier) != 0 ||
                          s!.StartsWith("0x", StringComparison.OrdinalIgnoreCase);
-            int fromBase = isHex ? 16 : 10;
+            Int32 fromBase = isHex ? 16 : 10;
 
             foreach (char c in str)
             {
-                int digit = isHex ? HexDigit(c) : (c - '0');
+                Int32 digit = isHex ? HexDigit(c) : (c - '0');
                 if (digit < 0 || digit >= fromBase) return false;
 
                 UInt256 temp;
@@ -542,7 +542,7 @@ namespace AVcontrol.XT
             return true;
         }
 
-        private static int HexDigit(char c) => c switch
+        private static Int32 HexDigit(char c) => c switch
         {
             >= '0' and <= '9' => c - '0',
             >= 'A' and <= 'F' => c - 'A' + 10,
@@ -553,10 +553,10 @@ namespace AVcontrol.XT
         // ------------------------------------------------------------------- IEquatable, IComparable
         public bool Equals(UInt256 other) => this == other;
         public override bool Equals(object? obj) => obj is UInt256 other && Equals(other);
-        public override int GetHashCode() => HashCode.Combine(_0, _1, _2, _3);
+        public override Int32 GetHashCode() => HashCode.Combine(_0, _1, _2, _3);
 
-        public int CompareTo(UInt256 other) => Compare(this, other);
-        public int CompareTo(object? obj)
+        public Int32 CompareTo(UInt256 other) => Compare(this, other);
+        public Int32 CompareTo(object? obj)
         {
             if (obj is null) return 1;
             if (obj is UInt256 other) return CompareTo(other);

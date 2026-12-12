@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Numerics;
 using System.Collections.Generic;
 
 
@@ -8,10 +9,9 @@ namespace AVcontrol
     static public class Combine
     {
         static public T_out LittleEndian<T_in, T_out>(List<T_in> initial, Int32 numbase)
+            where T_in  : IBinaryInteger<T_in>
+            where T_out : IBinaryInteger<T_out>
         {
-            Utils.TypeArgumentCheck<T_in>();
-            Utils.TypeArgumentCheck<T_out>();
-
             Numsys.BaseArgumentCheck(numbase);
 
             Int64 result = 0;
@@ -19,7 +19,8 @@ namespace AVcontrol
 
             foreach (var digit in initial)
             {
-                Byte parsedDigit = Convert.ToByte(digit);
+                Byte parsedDigit = Byte.CreateChecked(digit);   // вместо Convert.ToByte(digit)
+                                                                // → conv.ovf.u1, без рефлексии/бонуса
 
                 if (parsedDigit >= numbase)
                     throw new ArgumentException($"Digit {parsedDigit} is not valid for base {numbase}");
@@ -28,9 +29,11 @@ namespace AVcontrol
                 multiplier *= numbase;
             }
 
-            return (T_out)Convert.ChangeType(result, typeof(T_out));
+            return T_out.CreateTruncating(result);   // ← вот тут. Int64 → T_out, один conv.
         }
         static public T_out BigEndian<T_in, T_out>(List<T_in> initial, Int32 numbase)
+            where T_in : IBinaryInteger<T_in>
+            where T_out : IBinaryInteger<T_out>
             => LittleEndian<T_in, T_out>(Utils.Reverse(initial), numbase);
 
 
@@ -55,6 +58,8 @@ namespace AVcontrol
         {
             ArgumentNullException.ThrowIfNull(chunks);
             ArgumentNullException.ThrowIfNull(includeOrder);
+            if (includeOrder.Length < chunks.Count)
+                throw new ArgumentException("includeOrder array is too short.");
 
             var total = 0;
             for (var i = 0; i < chunks.Count; i++) total += chunks[includeOrder[i]].Length;
@@ -85,6 +90,8 @@ namespace AVcontrol
         {
             ArgumentNullException.ThrowIfNull(chunks);
             ArgumentNullException.ThrowIfNull(includeOrder);
+            if (includeOrder.Length < chunks.Count)
+                throw new ArgumentException("includeOrder array is too short.");
 
             var total = 0;
             for (var i = 0; i < chunks.Count; i++) total += chunks[includeOrder[i]].Count;

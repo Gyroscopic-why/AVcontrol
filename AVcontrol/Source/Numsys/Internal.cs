@@ -86,12 +86,8 @@ namespace AVcontrol
             => BaseArgumentCheck(oldBase, newBase, 36, 36);
         static internal void BaseArgumentCheck(Int32 numbase)
         {
-            if (numbase < 2 || numbase > 36)
-                throw new ArgumentOutOfRangeException
-                (
-                    nameof(numbase),
-                    "the number base must be between 2 and 36."
-                );
+            if (numbase < 2) throw new ArgumentOutOfRangeException(
+                nameof(numbase), "the number base must be larger than 2");
         }
     }
 }
