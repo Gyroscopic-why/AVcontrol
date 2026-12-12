@@ -23,7 +23,7 @@ namespace AVcontrol
 
         static public List<T> AsList64<T>(string oldValue, Int32 oldBase, Int32 newBase)
         {
-            if (!BaseArgumentCheck(oldBase, newBase))
+            if (!OldBaseArgumentCheck(oldBase, newBase, 36))
                 return [.. oldValue.Select(c => (T)Convert.ChangeType(gDigits.IndexOf(c), typeof(T)))];
 
             UInt64 decimalValue = ToDecimal64(oldValue, oldBase);

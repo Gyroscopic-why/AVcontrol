@@ -52,7 +52,7 @@ namespace AVcontrol
 
         static public List<T> FromCustomAsListBigInteger<T>(string oldValue, Int32 oldBase, Int32 newBase, string customDigits)
         {
-            if (!BaseArgumentCheck(oldBase, newBase, customDigits.Length, 26))
+            if (!OldBaseArgumentCheck(oldBase, newBase, customDigits.Length))
                 return [.. oldValue.Select(c => (T)Convert.ChangeType(customDigits.IndexOf(c), typeof(T)))];
 
             BigInteger decimalValue = ToDecimalFromCustomBigInteger(oldValue, customDigits, oldBase);
