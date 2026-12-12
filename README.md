@@ -2,7 +2,7 @@
 
 &nbsp;  
 #  Quick README navigation
-### [Latest version functionality](https://github.com/Gyroscopic-why/AVcontrol#all-functionality-v29)
+### [Latest version functionality](https://github.com/Gyroscopic-why/AVcontrol#all-functionality-v30)
 ### [Most stable versions](https://github.com/Gyroscopic-why/AVcontrol#most-stable-versions)
 ### [Changelog](https://github.com/Gyroscopic-why/AVcontrol#changelog)
 
@@ -10,7 +10,7 @@
 
 &nbsp;
 
-# All functionality (v2.9):
+# All functionality (v3.0):
 - SecureRandom (alternative to C# Cryptography.RandomNumberGenerator)
      - **Does not rely on any dependencies, uses only hardware randomness => wont be compromised**
      - **(Wildcard) Funcs for generating: (S)Byte, (U)Int16, (U)Int32, (U)Int64**
@@ -36,8 +36,8 @@ _for Conversions of numbers from one numeric system to another, supports:_
      - **Auto\<output Type here\> (uses Fast versions if possible)**
      - **Funcs supporting custom digits for conversions**  
        _Support for binary variants of conversions with wildcard type output, example: List\<(any integer type)\>_
-     - Works with any base \>= 2 if calculations fit in selected precision level
-     - Selecting calculation precision of 64 or 128 bits
+     - Works with any base \>= 2 if calculations fit in selected precision level (NOT restricted to bases 2-36)
+     - Selecting calculation precision of 64, 128, (256 in XT version) or 2^256 (BigInteger) bits
      - Fast conversions (only) for bases 2, 8, 10, 16 
        _Support for direct number conversions_
      - extending output to a minimal length
@@ -81,17 +81,22 @@ _for Conversions of numbers from one numeric system to another, supports:_
      - Input:  wildcard Type (  (S)Byte, (U)Int16, (U)Int32, (U)Int64  )
      - Output: wildcard Type (  (S)Byte, (U)Int16, (U)Int32, (U)Int64  )
 
+       
+## AVcontrolXT:
+- UInt256 type
+- Numsys. overloads for working with 256 bit precision
+
 
 &nbsp;  
 
 
 # Most stable versions
+- **>  [AVcontrol v3.0_________________(64 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v3.0) (Windows/Linux/MacOS - Core 10)**
 - **>  [AVcontrol v2.9_________________(56 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.9) (Windows/Linux/MacOS - Core 10)**
 - **>  [AVcontrol v2.8_________________(52 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.8) (Windows/Linux/MacOS - Core 10)**
 - **>  [AVcontrol v2.7.1_______________(44 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.7.1) (Windows/Linux/MacOS - Core 10)**
 -   [AVcontrol v2.6.1__________________(39 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.6.1) (Windows/Linux/MacOS - Core 10)
 - **>  [AVcontrol v2.5.1_______________(33 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.5.1) (Windows/Linux/MacOS - Core 10)**
--   [AVcontrol v2.4____________________(35 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.4) (Windows/Linux/MacOS - Core 10)
 -   [AVcontrol v2.2.2__________________(32 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v2.2.2) (Windows only)
 - **>  [AVcontrol v1.8.2_______________(25 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v1.8.2) (Windows only)**
 -   [AVcontrol v1.7____________________(22 kb)](https://github.com/Gyroscopic-why/AVcontrol/releases/tag/v1.7) (Windows only)
@@ -102,6 +107,21 @@ _for Conversions of numbers from one numeric system to another, supports:_
 
 
 # Changelog
+
+
+
+## v3.0 Changes:
+### Numsys
++ BigInteger precision to every overload (optional)
++ Removed numbase limitation (Fixed bug of a v2.8 feature)
++- working on adding fast versions with inverse maps for O(1) digit conversion
+
+### Split library into main and XT version
+#### XT currently contains:
+- UInt256
+- Numsys. overloads for working with UInt256
+
+#### Some optimisations, however working on major optimisations for future v3.1
 
 
 
@@ -129,7 +149,7 @@ _for Conversions of numbers from one numeric system to another, supports:_
 
 ## v2.8 Changes:
 ### Numsys:
-+ BROKEN LIMITATION for bases (oldBase and newBase) for functions that works with custom digits
+(Bug still limits them) + BROKEN LIMITATION for bases (oldBase and newBase) for functions that works with custom digits
 (no longer a limit for 36 custom digit count - it can be anything as long as it fits in a 64 or 128 depending on what precision you choose)
 
 + Increased precision of decimal conversion for some variants
