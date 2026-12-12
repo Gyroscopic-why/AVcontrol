@@ -30,7 +30,7 @@ namespace AVcontrol
         {
             Utils.TypeArgumentCheck<T>();
 
-            if (!BaseArgumentCheck(oldBase, newBase, 36, customDigits.Count))
+            if (!NewBaseArgumentCheck(oldBase, newBase, 36))
                 return [.. oldValue.Select(b => (T)(object)customDigits[Convert.ToInt32(b)]!)];
 
             UInt64 decimalValue = ToDecimal64(oldValue, oldBase);
@@ -52,7 +52,7 @@ namespace AVcontrol
         {
             Utils.TypeArgumentCheck<T>();
 
-            if (!BaseArgumentCheck(oldBase, newBase, customDigits.Count, 36))
+            if (!OldBaseArgumentCheck(oldBase, newBase, customDigits.Count))
                 return [.. oldValue.Select(c => (T)Convert.ChangeType(customDigits.IndexOf(c), typeof(T)))];
 
             UInt64 decimalValue = ToDecimalFromCustom64<T>(oldValue, customDigits, oldBase);

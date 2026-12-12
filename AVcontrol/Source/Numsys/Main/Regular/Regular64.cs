@@ -21,16 +21,9 @@ namespace AVcontrol
         static public string AsString64(string oldValue, Int32 oldBase, Int32 newBase, Int32 outputLength)
             => AsString64(oldValue, oldBase, newBase).PadLeft(outputLength, '0');
 
-
-        static public T[] AsArray64<T>(string oldValue, Int32 oldBase, Int32 newBase)
-            => [.. AsList64<T>(oldValue, oldBase, newBase)];
-        static public T[] AsArray64<T>(string oldValue, Int32 oldBase, Int32 newBase, Int32 outputLength)
-            => [.. AsList64<T>(oldValue, oldBase, newBase, outputLength)];
-
-
         static public List<T> AsList64<T>(string oldValue, Int32 oldBase, Int32 newBase)
         {
-            if (!BaseArgumentCheck(oldBase, newBase))
+            if (!OldBaseArgumentCheck(oldBase, newBase, 36))
                 return [.. oldValue.Select(c => (T)Convert.ChangeType(gDigits.IndexOf(c), typeof(T)))];
 
             UInt64 decimalValue = ToDecimal64(oldValue, oldBase);

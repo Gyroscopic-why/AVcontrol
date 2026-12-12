@@ -6,7 +6,7 @@ namespace AVcontrol
 {
     static public partial class Numsys
     {
-        static private readonly string gDigits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        static internal readonly string gDigits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 
 
@@ -42,7 +42,26 @@ namespace AVcontrol
         }
 
 
-
+        static internal bool OldBaseArgumentCheck(Int32 oldBase, Int32 newBase, Int32 maxOldBaseLimit)
+        {
+            if (oldBase < 2 || oldBase > maxOldBaseLimit)
+                throw new ArgumentOutOfRangeException
+                (
+                    nameof(oldBase),
+                    $"old bases must be between 2 and {maxOldBaseLimit}"
+                );
+            return oldBase != newBase;
+        }
+        static internal bool NewBaseArgumentCheck(Int32 oldBase, Int32 newBase, Int32 maxNewBaseLimit)
+        {
+            if (newBase < 2 || newBase > maxNewBaseLimit)
+                throw new ArgumentOutOfRangeException
+                (
+                    nameof(newBase),
+                    $"new bases must be between 2 and {maxNewBaseLimit}"
+                );
+            return oldBase != newBase;
+        }
         static internal bool BaseArgumentCheck(Int32 oldBase, Int32 newBase,
             Int32 maxOldBaseLimit, Int32 maxNewBaseLimit)
         {
